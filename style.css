@@ -1,0 +1,357 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 450px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.logo svg {
+    width: 32px;
+    height: 32px;
+    fill: white;
+}
+
+h1 {
+    color: #333;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Selector de aplicación */
+.app-selector {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.app-btn {
+    flex: 1;
+    padding: 0.875rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #666;
+}
+
+.app-btn svg {
+    fill: #666;
+    transition: fill 0.3s ease;
+}
+
+.app-btn:hover {
+    border-color: #c0c0c0;
+    transform: translateY(-2px);
+}
+
+.app-btn.active {
+    border-color: #25D366;
+    background: rgba(37, 211, 102, 0.1);
+    color: #25D366;
+}
+
+.app-btn.active svg {
+    fill: #25D366;
+}
+
+.app-btn.active[data-app="telegram"] {
+    border-color: #0088cc;
+    background: rgba(0, 136, 204, 0.1);
+    color: #0088cc;
+}
+
+.app-btn.active[data-app="telegram"] svg {
+    fill: #0088cc;
+}
+
+.app-icon {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Grupos de input */
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    color: #555;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.country-select {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.country-select:focus {
+    border-color: #25D366;
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+}
+
+input[type="tel"] {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input[type="tel"]:focus {
+    border-color: #25D366;
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+}
+
+input[type="tel"].error {
+    border-color: #ff4444;
+}
+
+.hint {
+    color: #ff9800;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.error-message {
+    color: #ff4444;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* Botón principal */
+.btn {
+    width: 100%;
+    padding: 1rem;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn:hover {
+    background: #20b858;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn.telegram {
+    background: #0088cc;
+}
+
+.btn.telegram:hover {
+    background: #0077b3;
+    box-shadow: 0 10px 20px rgba(0, 136, 204, 0.3);
+}
+
+.info {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #f5f5f5;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+.example {
+    font-weight: 600;
+    color: #25D366;
+}
+
+/* Responsive para tablets */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Responsive para móviles */
+@media (max-width: 480px) {
+    body {
+        padding: 0.5rem;
+    }
+
+    .container {
+        padding: 1.25rem;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    .logo {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .app-btn {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    input[type="tel"], .country-select, .btn {
+        padding: 0.875rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Responsive para relojes inteligentes (pantallas muy pequeñas) */
+@media (max-width: 320px) {
+    body {
+        padding: 0.25rem;
+    }
+
+    .container {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 1rem;
+    }
+
+    .subtitle {
+        font-size: 0.75rem;
+    }
+
+    .logo {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .app-selector {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .app-btn {
+        padding: 0.625rem;
+        font-size: 0.8rem;
+    }
+
+    input[type="tel"], .country-select, .btn {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .info {
+        padding: 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    label {
+        font-size: 0.8rem;
+    }
+
+    .hint {
+        font-size: 0.7rem;
+    }
+}
